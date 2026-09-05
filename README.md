@@ -10,7 +10,7 @@ This repository contains the basic Django project structure, a starter applicati
 
 - Django 6.1
 - Standard Django project structure
-- Starter application (`app1`)
+- Starter application (`apps/core`)
 - Django Admin
 - Django authentication and session framework
 - SQLite database for local development
@@ -34,16 +34,19 @@ This repository contains the basic Django project structure, a starter applicati
 
 ```text
 Starter/
-├── app1/
+├── apps/
 │   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
-│   ├── models.py
-│   ├── tests.py
-│   ├── urls.py
-│   └── views.py
+│   ├── api/
+│   └── core/
+│       ├── __init__.py
+│       ├── admin.py
+│       ├── apps.py
+│       ├── models.py
+│       ├── tests.py
+│       ├── urls.py
+│       └── views.py
 │
-├── core/
+├── config/
 │   ├── __init__.py
 │   ├── asgi.py
 │   ├── settings.py
@@ -57,7 +60,7 @@ Starter/
 └── README.md
 ```
 
-### `core/`
+### `config/`
 
 The main Django project configuration.
 
@@ -66,7 +69,7 @@ The main Django project configuration.
 - `asgi.py` — ASGI entry point.
 - `wsgi.py` — WSGI entry point.
 
-### `app1/`
+### `apps/core/`
 
 The initial reusable Django application.
 
@@ -76,6 +79,10 @@ The initial reusable Django application.
 - `admin.py` — Django Admin registrations.
 - `tests.py` — application tests.
 - `apps.py` — Django application configuration.
+
+### `apps/api/`
+
+Reserved for API-specific endpoints and application logic.
 
 ### `templates/`
 
@@ -189,10 +196,10 @@ The root project currently exposes two routes:
 | `/admin/` | Django administration |
 | `/app/` | Starter application |
 
-The `/app/` route is connected through `core/urls.py`:
+The `/app/` route is connected through `config/urls.py`:
 
 ```python
-path('app/', include('app1.urls'))
+path('app/', include('apps.core.urls'))
 ```
 
 The starter application's home view currently returns a simple HTTP response.
@@ -237,7 +244,7 @@ python manage.py test
 Add application-specific tests to:
 
 ```text
-app1/tests.py
+apps/core/tests.py
 ```
 
 For larger projects, tests can later be split into a dedicated test package.
@@ -260,12 +267,12 @@ apps/
 └── ...
 ```
 
-After creating an app, add it to `INSTALLED_APPS` in `core/settings.py` and include its URL configuration where appropriate.
+After creating an app, add it to `INSTALLED_APPS` in `config/settings.py` and include its URL configuration where appropriate.
 
 ## Recommended Development Workflow
 
 1. Create a new repository from this starter.
-2. Rename `app1` to a meaningful application name if appropriate.
+2. Rename `apps/core` to a meaningful application name if appropriate.
 3. Update the project configuration and application names.
 4. Create your models.
 5. Create and apply migrations.
@@ -277,7 +284,7 @@ After creating an app, add it to `INSTALLED_APPS` in `core/settings.py` and incl
 
 ## Environment & Secrets
 
-The current starter stores `SECRET_KEY` directly in `core/settings.py`. **Do not reuse the current secret key for a real application.**
+The current starter stores `SECRET_KEY` directly in `config/settings.py`. **Do not reuse the current secret key for a real application.**
 
 Before publishing this repository or using it for a real project:
 
@@ -327,7 +334,7 @@ When creating a project from the template:
 2. Clone the new repository locally.
 3. Create a fresh virtual environment.
 4. Install `requirements.txt`.
-5. Replace or rename `app1` as needed.
+5. Replace or rename `apps/core` as needed.
 6. Generate a new Django `SECRET_KEY`.
 7. Configure environment-specific settings.
 8. Run migrations.
@@ -360,7 +367,7 @@ Before treating this as a polished GitHub template, the following should be addr
 - Remove Python `__pycache__` and `.pyc` files.
 - Replace the hard-coded Django secret key with environment-based configuration.
 - Consider adding a `.gitignore`.
-- Consider renaming `app1` to a more intentional starter application name.
+- Consider renaming `apps/core` to a more intentional starter application name.
 - Consider adding a base HTML template and static directory if this template is intended for server-rendered web applications.
 - Consider separating development and production settings as the template becomes more sophisticated.
 
