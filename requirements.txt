@@ -1,2 +1,2 @@
 # Core framework
-Django==6.1
+Django==6.1.4
